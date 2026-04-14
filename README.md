@@ -14,14 +14,3 @@ GitHub Pages에서 바로 동작하는 정적 환율 대시보드입니다. 기�
 
 - [Frankfurter API](https://frankfurter.dev/)
 - Provider: `ECB`
-
-## 로컬 확인
-
-정적 파일만 사용하므로 간단한 서버로 확인할 수 있습니다.
-
-```powershell
-cd C:\WORK\10_privatework\exchangerate_avg
-python -m http.server 8080
-```
-
-브라우저에서 `http://localhost:8080`을 열면 됩니다.
