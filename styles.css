@@ -66,6 +66,8 @@ body::before {
 }
 
 .hero {
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -123,6 +125,8 @@ h2 {
 }
 
 .hero-actions {
+  position: relative;
+  z-index: 6;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -172,6 +176,7 @@ h2 {
 
 .tooltip {
   position: relative;
+  z-index: 7;
 }
 
 .tooltip-trigger {
@@ -190,6 +195,7 @@ h2 {
   position: absolute;
   top: calc(100% + 12px);
   right: 0;
+  z-index: 20;
   width: min(260px, 70vw);
   padding: 12px 14px;
   border-radius: 16px;
@@ -488,6 +494,11 @@ h2 {
   .hero-actions {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  .tooltip-content {
+    right: auto;
+    left: 0;
   }
 
   .refresh-button {
