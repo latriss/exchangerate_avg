@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>USD/KRW 환율 대시보드</title>
+    <meta
+      name="description"
+      content="최근 일주일 USD/KRW 환율 추세와 최근 3년 평균을 확인하는 GitHub Pages용 정적 대시보드"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">GitHub Pages Exchange Board</p>
+          <h1>USD/KRW 환율 대시보드</h1>
+          <p class="hero-text">
+            최근 일주일 추세와 최근 3년 평균을 한 화면에서 확인할 수 있는 정적
+            웹페이지입니다.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="refreshButton" class="refresh-button" type="button">
+            갱신
+          </button>
+          <div class="tooltip">
+            <button
+              class="tooltip-trigger"
+              type="button"
+              aria-label="갱신 정책 안내"
+              aria-describedby="refreshTooltip"
+            >
+              !
+            </button>
+            <div id="refreshTooltip" class="tooltip-content" role="tooltip">
+              1시간 이내에 갱신하지 않는 경우에만 갱신합니다.
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">최근 일주일 추세</p>
+              <h2>USD 1 = KRW</h2>
+            </div>
+            <p id="chartSummary" class="panel-summary">
+              환율 데이터를 불러오는 중입니다.
+            </p>
+          </div>
+
+          <div class="chart-card">
+            <svg
+              id="rateChart"
+              class="rate-chart"
+              viewBox="0 0 720 360"
+              aria-labelledby="chartTitle chartDesc"
+              role="img"
+            >
+              <title id="chartTitle">최근 일주일 USD/KRW 환율 차트</title>
+              <desc id="chartDesc">
+                최근 환율 데이터와 3년 평균 환율을 비교하는 선 그래프
+              </desc>
+            </svg>
+          </div>
+
+          <div class="bottom-metrics">
+            <article class="metric-card primary">
+              <span class="metric-label">오늘 확인한 최신 환율</span>
+              <strong id="latestRate" class="metric-value">-</strong>
+              <small id="latestMeta" class="metric-meta">기준일 -</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">마지막 페이지 갱신</span>
+              <strong id="lastUpdated" class="metric-value">-</strong>
+              <small id="refreshMeta" class="metric-meta">
+                1시간 이내에는 재호출하지 않습니다.
+              </small>
+            </article>
+          </div>
+
+          <p id="statusMessage" class="status-message" aria-live="polite"></p>
+        </section>
+
+        <aside class="panel side-panel">
+          <article class="average-panel">
+            <p class="panel-kicker">최근 3년 평균</p>
+            <strong id="averageRate" class="average-rate">-</strong>
+            <p id="averagePeriod" class="average-period">집계 기간 -</p>
+            <p id="differenceText" class="difference-text">
+              최신 환율과 3년 평균의 차이를 계산 중입니다.
+            </p>
+          </article>
+
+          <article class="source-panel">
+            <p class="panel-kicker">데이터 기준</p>
+            <dl class="source-list">
+              <div>
+                <dt>환율쌍</dt>
+                <dd>USD/KRW</dd>
+              </div>
+              <div>
+                <dt>출처</dt>
+                <dd>Frankfurter API · ECB provider</dd>
+              </div>
+              <div>
+                <dt>갱신 조건</dt>
+                <dd>마지막 갱신 후 1시간 경과 시 수동 갱신</dd>
+              </div>
+            </dl>
+          </article>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
